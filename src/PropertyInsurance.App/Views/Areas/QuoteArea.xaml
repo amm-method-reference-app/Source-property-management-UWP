@@ -1,0 +1,39 @@
+<Page
+    x:Class="PropertyInsurance.App.Views.Areas.QuoteArea"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Page.Resources>
+        <Style TargetType="Button"><Setter Property="Margin" Value="0,0,8,8" /></Style>
+        <Style TargetType="TextBox"><Setter Property="Margin" Value="0,0,8,8" /></Style>
+        <Style TargetType="ComboBox"><Setter Property="Margin" Value="0,0,8,8" /></Style>
+        <Style TargetType="CalendarDatePicker"><Setter Property="Margin" Value="0,0,8,8" /></Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal">
+            <TextBox x:Name="CustomerIdBox" Width="140" Header="Customer id" />
+            <Button Content="Load properties" VerticalAlignment="Bottom" Click="LoadProperties_Click" />
+            <ComboBox x:Name="PropertyBox" Width="360" Header="Property" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal">
+            <TextBox x:Name="CoverageBox" Width="160" Header="Coverage limit" />
+            <CalendarDatePicker x:Name="EffectivePicker" Header="Effective date" />
+            <Button Content="Get quote" VerticalAlignment="Bottom" Click="Quote_Click" />
+            <TextBox x:Name="ReferralIdBox" Width="120" Header="Referred policy id" />
+            <Button Content="Approve referral" VerticalAlignment="Bottom" Click="Approve_Click" />
+            <Button Content="Decline referral" VerticalAlignment="Bottom" Click="Decline_Click" />
+        </StackPanel>
+
+        <TextBlock x:Name="ResultText" Grid.Row="2" TextWrapping="Wrap" />
+        <TextBlock x:Name="MessageText" Grid.Row="3" TextWrapping="Wrap" Foreground="Crimson" />
+    </Grid>
+</Page>

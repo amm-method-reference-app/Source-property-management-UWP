@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Class library shared by the UWP app and the tests. Universal Windows (UAP) library project.
+  Toolchain for this profile (UNVERIFIED against vendor docs, from memory): Visual Studio 2015 Update 3,
+  Windows 10 SDK 10586. Microsoft.Data.Sqlite 1.0.0 is deprecated; see docs/STATUS.md.
+  Packages are declared in packages.config (old-style projects do not support PackageReference).
+-->
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6A1F2C3D-4B5E-4F60-8A7B-9C0D1E2F3A41}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>PropertyInsurance.Core</RootNamespace>
+    <AssemblyName>PropertyInsurance.Core</AssemblyName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <TargetPlatformIdentifier>UAP</TargetPlatformIdentifier>
+    <TargetPlatformVersion>10.0.10586.0</TargetPlatformVersion>
+    <TargetPlatformMinVersion>10.0.10240.0</TargetPlatformMinVersion>
+    <MinimumVisualStudioVersion>14.0</MinimumVisualStudioVersion>
+    <FileAlignment>512</FileAlignment>
+    <LangVersion>6</LangVersion>
+    <ProjectTypeGuids>{A5A43C5B-DE2A-4C0C-9D0E-3B8F2E2A9A10}</ProjectTypeGuids>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;NETFX_CORE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE;NETFX_CORE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Config\AppSettings.cs" />
+    <Compile Include="Data\AdminRepositories.cs" />
+    <Compile Include="Data\CustomerRepositories.cs" />
+    <Compile Include="Data\Database.cs" />
+    <Compile Include="Data\PolicyClaimRepositories.cs" />
+    <Compile Include="Data\Schema.cs" />
+    <Compile Include="Data\UnitOfWork.cs" />
+    <Compile Include="Domain\Models.cs" />
+    <Compile Include="Reporting\CsvWriter.cs" />
+    <Compile Include="Reporting\ReportService.cs" />
+    <Compile Include="Rules\ClaimRules.cs" />
+    <Compile Include="Rules\PolicyRules.cs" />
+    <Compile Include="Rules\Validation.cs" />
+    <Compile Include="Security\Authorization.cs" />
+    <Compile Include="Security\PasswordHasher.cs" />
+    <Compile Include="Security\Session.cs" />
+    <Compile Include="Services\AuthService.cs" />
+    <Compile Include="Services\BatchService.cs" />
+    <Compile Include="Services\ClaimService.cs" />
+    <Compile Include="Services\CustomerService.cs" />
+    <Compile Include="Services\DemoResetService.cs" />
+    <Compile Include="Services\DemoSeeder.cs" />
+    <Compile Include="Services\PolicyService.cs" />
+    <Compile Include="Services\ServiceBase.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Data.Sqlite">
+      <HintPath>..\..\packages\Microsoft.Data.Sqlite.1.0.0\lib\netstandard1.3\Microsoft.Data.Sqlite.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
+</Project>

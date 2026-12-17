@@ -1,0 +1,39 @@
+<Page
+    x:Class="PropertyInsurance.App.Views.Areas.CustomersArea"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Page.Resources>
+        <Style TargetType="Button"><Setter Property="Margin" Value="0,0,8,8" /></Style>
+        <Style TargetType="TextBox"><Setter Property="Margin" Value="0,0,8,8" /></Style>
+        <Style TargetType="ComboBox"><Setter Property="Margin" Value="0,0,8,8" /></Style>
+        <Style TargetType="CalendarDatePicker"><Setter Property="Margin" Value="0,0,8,8" /></Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal">
+            <TextBox x:Name="SearchBox" Width="300" PlaceholderText="Search name or postal code" KeyDown="SearchBox_KeyDown" />
+            <Button Content="Search" Click="Search_Click" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal">
+            <TextBox x:Name="FirstNameBox" Width="160" Header="First name" />
+            <TextBox x:Name="LastNameBox" Width="160" Header="Last name" />
+            <CalendarDatePicker x:Name="DobPicker" Header="Date of birth" />
+            <TextBox x:Name="PostalBox" Width="120" Header="Postal code" />
+            <TextBox x:Name="EmailBox" Width="220" Header="Email (optional)" />
+            <Button Content="Add customer" VerticalAlignment="Bottom" Click="Add_Click" />
+        </StackPanel>
+
+        <ListView x:Name="ResultsList" Grid.Row="2" SelectionMode="Single" />
+
+        <TextBlock x:Name="MessageText" Grid.Row="3" TextWrapping="Wrap" Foreground="Crimson" />
+    </Grid>
+</Page>

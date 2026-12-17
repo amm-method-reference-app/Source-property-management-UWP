@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MSTest unit tests for PropertyInsurance.Core. Pure rules, security, and CSV only; no database or UI. Not run. -->
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7B2E3D4C-5F6A-4B71-9C8D-0E1F2A3B4C52}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>PropertyInsurance.Tests</RootNamespace>
+    <AssemblyName>PropertyInsurance.Tests</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <LangVersion>6</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="RuleTests.cs" />
+    <Compile Include="SecurityAndReportTests.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PropertyInsurance.Core\PropertyInsurance.Core.csproj">
+      <Project>{6A1F2C3D-4B5E-4F60-8A7B-9C0D1E2F3A41}</Project>
+      <Name>PropertyInsurance.Core</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

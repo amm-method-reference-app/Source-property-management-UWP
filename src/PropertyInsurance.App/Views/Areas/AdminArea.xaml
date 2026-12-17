@@ -1,0 +1,44 @@
+<Page
+    x:Class="PropertyInsurance.App.Views.Areas.AdminArea"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Page.Resources>
+        <Style TargetType="Button"><Setter Property="Margin" Value="0,0,8,8" /></Style>
+        <Style TargetType="TextBox"><Setter Property="Margin" Value="0,0,8,8" /></Style>
+        <Style TargetType="PasswordBox"><Setter Property="Margin" Value="0,0,8,8" /></Style>
+        <Style TargetType="ComboBox"><Setter Property="Margin" Value="0,0,8,8" /></Style>
+    </Page.Resources>
+
+    <ScrollViewer>
+        <StackPanel>
+            <TextBlock Text="Change my password" FontWeight="SemiBold" Margin="0,0,0,8" />
+            <StackPanel Orientation="Horizontal">
+                <PasswordBox x:Name="CurrentPwdBox" Width="200" Header="Current password" />
+                <PasswordBox x:Name="NewPwdBox" Width="200" Header="New password (10+ characters)" />
+                <Button Content="Change password" VerticalAlignment="Bottom" Click="ChangePwd_Click" />
+            </StackPanel>
+
+            <TextBlock Text="Users (administrators only)" FontWeight="SemiBold" Margin="0,16,0,8" />
+            <StackPanel Orientation="Horizontal">
+                <TextBox x:Name="NewUserBox" Width="150" Header="User name" />
+                <TextBox x:Name="NewFullNameBox" Width="200" Header="Full name" />
+                <ComboBox x:Name="RoleBox" Width="160" Header="Role" />
+                <PasswordBox x:Name="NewUserPwdBox" Width="200" Header="Initial password" />
+                <Button Content="Create user" VerticalAlignment="Bottom" Click="CreateUser_Click" />
+                <Button Content="Refresh list" VerticalAlignment="Bottom" Click="ListUsers_Click" />
+            </StackPanel>
+            <ListView x:Name="UsersList" MaxHeight="220" SelectionMode="None" />
+
+            <TextBlock Text="Reset demo data (administrators only)" FontWeight="SemiBold" Margin="0,16,0,8" />
+            <TextBlock TextWrapping="Wrap" Margin="0,0,0,8"
+                       Text="Deletes ALL customers, policies, claims, payments, users, audit and job history in the labeled demo database, then signs you out. The reset itself is not audited because the audit log is cleared. Type RESET DEMO DATA to confirm." />
+            <StackPanel Orientation="Horizontal">
+                <TextBox x:Name="PhraseBox" Width="240" Header="Confirmation phrase" />
+                <Button Content="Reset demo data" VerticalAlignment="Bottom" Click="Reset_Click" />
+            </StackPanel>
+
+            <TextBlock x:Name="MessageText" TextWrapping="Wrap" Foreground="Crimson" Margin="0,8,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

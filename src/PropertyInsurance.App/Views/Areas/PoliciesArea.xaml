@@ -1,0 +1,34 @@
+<Page
+    x:Class="PropertyInsurance.App.Views.Areas.PoliciesArea"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Page.Resources>
+        <Style TargetType="Button"><Setter Property="Margin" Value="0,0,8,8" /></Style>
+        <Style TargetType="TextBox"><Setter Property="Margin" Value="0,0,8,8" /></Style>
+        <Style TargetType="ComboBox"><Setter Property="Margin" Value="0,0,8,8" /></Style>
+        <Style TargetType="CalendarDatePicker"><Setter Property="Margin" Value="0,0,8,8" /></Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal">
+            <TextBox x:Name="NumberBox" Width="200" PlaceholderText="Policy number" />
+            <ComboBox x:Name="StatusBox" Width="160" PlaceholderText="Any status" />
+            <Button Content="Search" Click="Search_Click" />
+            <TextBox x:Name="PolicyIdBox" Width="120" PlaceholderText="Policy id" />
+            <Button Content="Bind" Click="Bind_Click" />
+            <Button Content="Cancel" Click="Cancel_Click" />
+            <Button Content="Reinstate" Click="Reinstate_Click" />
+        </StackPanel>
+
+        <ListView x:Name="ResultsList" Grid.Row="1" SelectionMode="Single" />
+
+        <TextBlock x:Name="MessageText" Grid.Row="2" TextWrapping="Wrap" Foreground="Crimson" />
+    </Grid>
+</Page>
